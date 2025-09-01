@@ -118,3 +118,13 @@ install(FILES
   ${CMAKE_BINARY_DIR}/cmake/modules/cmark-gfm-config.cmake
   DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake)
 
+install(
+  TARGETS libcmark-gfm libcmark-gfm-extensions
+  EXPORT cmark-gfm-targets
+)
+
+export(
+  EXPORT cmark-gfm-targets
+  FILE "${CMAKE_CURRENT_BINARY_DIR}/cmark-gfm-targets.cmake"
+  NAMESPACE cmark::
+)
